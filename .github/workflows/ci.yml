@@ -151,7 +151,7 @@ jobs:
           string: ${{ github.repository }}
 
       - name: Update production image
-        uses: appleboy/ssh-action@v0.1.4
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: circle
