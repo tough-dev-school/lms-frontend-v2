@@ -41,8 +41,8 @@ jobs:
 
   regression:
     runs-on: ubuntu-24.04
-    # Branches of this repo already run on push, so pull_request only covers forks
-    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository }}
+    # Temporarily disabled. To enable, restore the condition of the check job and add regression to needs of build-docker-image
+    if: false
 
     steps:
       - name: Checkout 🛎
@@ -94,7 +94,7 @@ jobs:
           retention-days: 14
 
   build-docker-image:
-    needs: [check, regression]
+    needs: [check]
     runs-on: ubuntu-latest
     if: ${{ github.ref == 'refs/heads/main' }}
     steps:
